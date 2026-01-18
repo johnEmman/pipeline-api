@@ -1,5 +1,10 @@
 (async function () {
   console.log("▶ Starting data collection...");
+  if (window.__PIPELINE_COLLECTOR__) {
+    alert("Collector already running");
+    return;
+  }
+  window.__PIPELINE_COLLECTOR__ = true;
 
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const results = [];
