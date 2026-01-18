@@ -6,6 +6,8 @@ import { v4 as uuid } from "uuid";
 const app = express();
 app.use(cors());
 app.use(express.json({ limit: "10mb" }));
+app.use(express.static("public")); // Serve static files
+const PORT = process.env.PORT || 3001;
 
 const records = []; // replace with DB later
 
@@ -32,7 +34,7 @@ app.get("/api/records", (req, res) => {
   res.json(records);
 });
 
-const PORT = process.env.PORT || 3001;
+// const PORT = process.env.PORT || 3001;
 
 app.listen(PORT, () => {
   console.log(`🚀 Pipeline API running on :${PORT}`);
